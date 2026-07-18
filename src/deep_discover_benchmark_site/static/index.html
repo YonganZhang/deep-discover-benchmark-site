@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Versioned Deep Discover benchmark for held-out scientific reasoning with literature knowledge.">
+  <title>Deep Discover Benchmark</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to results</a>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Deep Discover Benchmark home">
+      <span class="brand-mark" aria-hidden="true">DD</span>
+      <span>
+        <strong>Deep Discover</strong>
+        <small>Literature reasoning benchmark</small>
+      </span>
+    </a>
+    <nav aria-label="Primary">
+      <a href="#models">Models</a>
+      <a href="#knowledge">Knowledge</a>
+      <a href="#method">Method</a>
+      <a href="#operations">Operations</a>
+    </nav>
+    <div class="service-pill" id="service-pill" data-testid="service-status">Loading service</div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="eyebrow" id="snapshot-label">FROZEN BENCHMARK SNAPSHOT</div>
+      <h1 id="hero-title">Does more literature always help an LLM reason?</h1>
+      <p class="hero-answer" id="hero-answer">Loading the adjudicated evidence…</p>
+      <p class="hero-copy">
+        We hide conclusions from 100 papers, expose only a separate 200-paper
+        project knowledge base, and ask models to infer the unseen findings.
+      </p>
+      <div class="hero-actions">
+        <a class="button primary" href="#models">Explore the evidence</a>
+        <a class="button quiet" href="#method">Read the protocol</a>
+      </div>
+      <dl class="metric-grid" id="headline-metrics" aria-label="Benchmark summary"></dl>
+    </section>
+
+    <section class="finding-strip" aria-label="Main finding">
+      <div>
+        <span class="finding-number">01</span>
+        <p><strong>No universal positive sweet spot.</strong> The preregistered overall rule selected zero supplied papers.</p>
+      </div>
+      <div>
+        <span class="finding-number">02</span>
+        <p><strong>Knowledge use is model-dependent.</strong> It can help, harm, or make no detectable difference.</p>
+      </div>
+      <div>
+        <span class="finding-number">03</span>
+        <p><strong>Structure alone is not enough.</strong> Graph was the best nonzero representation, yet harmed overall accuracy.</p>
+      </div>
+    </section>
+
+    <section class="section" id="models" aria-labelledby="models-title">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">Nine-model benchmark</span>
+          <h2 id="models-title">Knowledge utilization, not just raw rank</h2>
+        </div>
+        <p>Semantic-match rate at 0, 160, and 200 visible papers. Each dot is based on the same 100 held-out targets.</p>
+      </div>
+      <div class="panel chart-panel">
+        <div class="chart-legend" aria-label="Chart legend">
+          <span><i class="legend-dot zero"></i>0 papers</span>
+          <span><i class="legend-dot partial"></i>160 papers</span>
+          <span><i class="legend-dot full"></i>200 papers</span>
+        </div>
+        <div id="model-chart" class="chart" data-testid="model-chart" aria-live="polite"></div>
+      </div>
+      <div class="panel table-panel">
+        <div class="panel-title">
+          <div>
+            <span class="section-kicker">Full-knowledge view</span>
+            <h3>Leaderboard with gain context</h3>
+          </div>
+          <p>Ranking is descriptive. Provider failures and unlike protocols are excluded from capability scores.</p>
+        </div>
+        <div class="table-scroll">
+          <table id="leaderboard-table" data-testid="leaderboard">
+            <thead>
+              <tr>
+                <th scope="col">Rank</th>
+                <th scope="col">Model</th>
+                <th scope="col">Provider</th>
+                <th scope="col">0 papers</th>
+                <th scope="col">200 papers</th>
+                <th scope="col">Best nonzero gain</th>
+                <th scope="col">Inference</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section split-section" id="knowledge" aria-labelledby="knowledge-title">
+      <div class="section-heading full">
+        <div>
+          <span class="section-kicker">Knowledge sensitivity</span>
+          <h2 id="knowledge-title">Quantity and representation were tested separately</h2>
+        </div>
+        <p>The formal curves use frozen nested subsets, three seeds, paired held-out targets, and 10,000 clustered bootstrap replicates.</p>
+      </div>
+      <article class="panel chart-panel">
+        <div class="panel-title">
+          <div>
+            <span class="chart-index">A</span>
+            <h3>How much knowledge?</h3>
+          </div>
+          <span class="result-tag neutral">Overall candidate: 0 papers</span>
+        </div>
+        <div id="quantity-chart" class="chart compact" data-testid="quantity-chart"></div>
+        <p class="chart-note">The 160-paper condition recovered part of the loss but did not establish a universal positive gain.</p>
+      </article>
+      <article class="panel chart-panel">
+        <div class="panel-title">
+          <div>
+            <span class="chart-index">B</span>
+            <h3>Which representation?</h3>
+          </div>
+          <span class="result-tag warning">Graph ≠ universal gain</span>
+        </div>
+        <div id="structure-chart" class="chart compact" data-testid="structure-chart"></div>
+        <p class="chart-note">Graph led the six nonzero structures, but no-knowledge performance remained significantly higher overall.</p>
+      </article>
+    </section>
+
+    <section class="section" id="domains" aria-labelledby="domains-title">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">Cross-domain evidence</span>
+          <h2 id="domains-title">One protocol, three scientific settings</h2>
+        </div>
+        <label class="select-label" for="domain-model">
+          Model
+          <select id="domain-model" data-testid="domain-model"></select>
+        </label>
+      </div>
+      <div id="domain-cards" class="domain-grid" aria-live="polite"></div>
+    </section>
+
+    <section class="section baseline-section" id="baseline" aria-labelledby="baseline-title">
+      <div class="section-heading full">
+        <div>
+          <span class="section-kicker">Contribution 1</span>
+          <h2 id="baseline-title">Deep Discover as an agentic research workflow</h2>
+        </div>
+        <p>This historical comparison reports realized eligible records under a shared parser. It is not presented as a perfectly controlled product ranking.</p>
+      </div>
+      <div class="panel chart-panel">
+        <div id="baseline-chart" class="chart compact" data-testid="baseline-chart"></div>
+      </div>
+    </section>
+
+    <section class="section method-section" id="method" aria-labelledby="method-title">
+      <div class="section-heading full">
+        <div>
+          <span class="section-kicker">Protocol</span>
+          <h2 id="method-title">What “unknown” means here</h2>
+        </div>
+      </div>
+      <div class="method-grid">
+        <article class="method-card">
+          <span>1</span>
+          <h3>Freeze 300 papers</h3>
+          <p>Three domains contribute 100 unique papers each. A seeded split creates 200 visible and 100 held-out papers.</p>
+        </article>
+        <article class="method-card">
+          <span>2</span>
+          <h3>Hide the conclusions</h3>
+          <p>The test model sees only the project knowledge built from the visible 200. Held-out conclusions are never placed in prompts.</p>
+        </article>
+        <article class="method-card">
+          <span>3</span>
+          <h3>Ask for free-text inference</h3>
+          <p>Models forecast the unseen result in natural language, including uncertainty and boundaries rather than a yes/no label.</p>
+        </article>
+        <article class="method-card">
+          <span>4</span>
+          <h3>Adjudicate independently</h3>
+          <p>Two non-self AI judge families score semantic equivalence. Material disagreements go to a third model family.</p>
+        </article>
+      </div>
+      <aside class="boundary-callout">
+        <strong>Claim boundary</strong>
+        <p id="claim-boundary"></p>
+      </aside>
+    </section>
+
+    <section class="section" id="operations" aria-labelledby="operations-title">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">Reliability and provenance</span>
+          <h2 id="operations-title">Costs, latency, judging, and versions remain visible</h2>
+        </div>
+        <p>Operational failures are reported separately from semantic capability.</p>
+      </div>
+      <div class="operations-grid">
+        <article class="panel">
+          <div class="panel-title"><h3>Judge agreement</h3></div>
+          <div class="table-scroll">
+            <table id="judge-table">
+              <thead><tr><th>Judge route</th><th>Answers</th><th>Observed</th><th>κ</th><th>Weighted κ</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </article>
+        <article class="panel">
+          <div class="panel-title"><h3>Version freeze</h3></div>
+          <dl class="version-list" id="version-list"></dl>
+        </article>
+      </div>
+      <div class="panel table-panel">
+        <div class="panel-title">
+          <h3>Live Stage 6 operations</h3>
+          <p>Historical anchors have no comparable live latency and are marked accordingly.</p>
+        </div>
+        <div class="table-scroll">
+          <table id="operations-table">
+            <thead><tr><th>Model</th><th>Protocol</th><th>Calls</th><th>Recovery calls</th><th>Median latency</th><th>Estimated cost</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section service-section" id="service" aria-labelledby="service-title">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">Daily-on-demand service</span>
+          <h2 id="service-title">Off by default, cost-protected when enabled</h2>
+        </div>
+        <p>The public snapshot remains readable while execution is disabled.</p>
+      </div>
+      <div class="service-grid">
+        <article class="panel service-status-card">
+          <div class="status-orb" id="status-orb" aria-hidden="true"></div>
+          <div>
+            <h3 id="service-state">Loading…</h3>
+            <p id="service-detail"></p>
+          </div>
+          <dl id="service-facts"></dl>
+        </article>
+        <article class="panel admin-card">
+          <div class="panel-title">
+            <div>
+              <span class="section-kicker">Administrator</span>
+              <h3>Single-run trigger</h3>
+            </div>
+          </div>
+          <form id="admin-form">
+            <label for="admin-token">Admin token</label>
+            <input id="admin-token" type="password" autocomplete="off" placeholder="Not stored">
+            <label for="idempotency-key">Idempotency key</label>
+            <input id="idempotency-key" type="text" autocomplete="off">
+            <button class="button primary" id="trigger-button" type="submit" data-testid="trigger-button">Run configured benchmark</button>
+            <p class="form-message" id="trigger-message" role="status"></p>
+          </form>
+        </article>
+      </div>
+      <div class="panel history-panel">
+        <div class="panel-title"><h3>Snapshot history</h3></div>
+        <ol id="history-list" class="history-list"></ol>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>Deep Discover Benchmark</strong> · storyline-v4.1</p>
+    <p>Frozen evidence, explicit uncertainty, and no hidden human-review claims.</p>
+  </footer>
+  <noscript>This benchmark requires JavaScript to render the frozen JSON evidence.</noscript>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
+

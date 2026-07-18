@@ -1,0 +1,26 @@
+{
+  "schema_version": "release-manifest/v1",
+  "name": "deep-discover-benchmark-site",
+  "version": "0.1.0",
+  "status": "public-release-v0.1.0",
+  "license": "MIT",
+  "python": ">=3.10",
+  "entrypoint": "deep-discover-benchmark-site",
+  "public_url": "https://github.com/YonganZhang/deep-discover-benchmark-site",
+  "benchmark_data_url": "https://github.com/YonganZhang/deep-discover-benchmark-data",
+  "live_site_url": "https://deep-discover.yongan.site",
+  "default_execution_enabled": false,
+  "minimum_schedule_interval_hours": 24,
+  "tests": [
+    "PYTHONPATH=src python3 -m pytest -q tests"
+  ],
+  "capabilities": [
+    "Public frozen-snapshot dashboard",
+    "default-off scheduler and API execution guarantee",
+    "24-hour eligibility window and idempotent manual trigger",
+    "cross-process lock, bounded retries, checkpoint, and resume contract",
+    "daily and global cost protection",
+    "approved-main versus diagnostic snapshot separation"
+  ],
+  "claim_boundary": "The bundled main snapshot contains only frozen, completely AI-adjudicated storyline-v4.1 results. Mock and provider diagnostic records are never promoted to the main leaderboard."
+}
